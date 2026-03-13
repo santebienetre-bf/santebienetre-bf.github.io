@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santé & Bien-être – Forever Living BF</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Jost:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#2d6a4f;--gl:#74c69d;--gp:#d8f3dc;--c:#f5f0e8;--t:#1a2e20;--tl:#5a7060}
+body{font-family:'Jost',sans-serif;background:var(--c);color:var(--t)}
+a{text-decoration:none}
+
+/* HERO */
+.hero{background:var(--g);padding:70px 20px 60px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'🌿';position:absolute;font-size:200px;opacity:.05;top:-30px;right:-30px}
+.badge{display:inline-block;border:1px solid rgba(116,198,157,.5);color:var(--gl);padding:5px 16px;border-radius:30px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:20px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,10vw,4.5rem);color:#f5f0e8;line-height:1.1;margin-bottom:14px}
+.hero h1 em{color:var(--gl);font-style:italic}
+.hero p{color:rgba(245,240,232,.75);font-size:1rem;font-weight:300;margin-bottom:36px;line-height:1.6}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-g{background:var(--gl);color:var(--g);padding:13px 28px;border-radius:50px;font-weight:600;font-size:.9rem;transition:.3s}
+.btn-g:hover{background:#f5f0e8;transform:translateY(-2px)}
+.btn-o{border:1.5px solid rgba(245,240,232,.4);color:#f5f0e8;padding:13px 28px;border-radius:50px;font-size:.9rem;transition:.3s}
+.btn-o:hover{border-color:var(--gl);color:var(--gl)}
+
+/* STATS */
+.stats{background:#fff;display:flex;flex-wrap:wrap;justify-content:center}
+.stat{text-align:center;padding:22px 32px;border-right:1px solid rgba(45,106,79,.1)}
+.stat:last-child{border:none}
+.stat b{display:block;font-family:'Playfair Display',serif;font-size:2.4rem;color:var(--g);line-height:1}
+.stat span{font-size:.72rem;color:var(--tl);text-transform:uppercase;letter-spacing:.08em;margin-top:4px;display:block}
+
+/* SECTIONS */
+section{padding:60px 20px}
+.tag{display:inline-block;background:var(--gp);color:var(--g);padding:4px 12px;border-radius:20px;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px}
+h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.2;margin-bottom:10px}
+.sub{color:var(--tl);font-size:.95rem;font-weight:300;line-height:1.7;max-width:520px}
+
+/* CATEGORIES */
+.cats{background:var(--c)}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:1000px;margin:36px auto 0}
+.cat{background:#fff;border-radius:16px;padding:28px 24px;cursor:pointer;border:1.5px solid transparent;transition:.3s;position:relative}
+.cat:hover{border-color:var(--gl);transform:translateY(-4px);box-shadow:0 16px 40px rgba(45,106,79,.1)}
+.cat-n{position:absolute;top:22px;right:22px;background:var(--gp);color:var(--g);font-size:.65rem;font-weight:600;padding:2px 8px;border-radius:10px}
+.cat i{font-size:2rem;display:block;margin-bottom:12px}
+.cat h3{font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:6px}
+.cat p{color:var(--tl);font-size:.82rem;line-height:1.5;font-weight:300}
+
+/* PRODUCTS */
+.products{background:#fff}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.f{padding:7px 16px;border-radius:30px;border:1.5px solid rgba(45,106,79,.2);background:transparent;color:var(--tl);font-family:'Jost',sans-serif;font-size:.78rem;cursor:pointer;transition:.2s}
+.f.on,.f:hover{background:var(--g);border-color:var(--g);color:#fff}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;max-width:1000px;margin:32px auto 0}
+.pc{border-radius:14px;overflow:hidden;border:1.5px solid rgba(45,106,79,.08);background:var(--c);transition:.3s;display:flex;flex-direction:column}
+.pc:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(45,106,79,.1);border-color:var(--gl)}
+.pimg{height:110px;display:flex;align-items:center;justify-content:center;font-size:3rem;background:linear-gradient(135deg,var(--gp),#fff)}
+.pbody{padding:16px;flex:1;display:flex;flex-direction:column}
+.pcat{font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;color:var(--g);font-weight:600;margin-bottom:5px}
+.pname{font-family:'Playfair Display',serif;font-size:1.05rem;margin-bottom:5px;line-height:1.3}
+.pdesc{font-size:.77rem;color:var(--tl);font-weight:300;line-height:1.5;flex:1;margin-bottom:12px}
+.pfoot{display:flex;align-items:center;justify-content:space-between}
+.price{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--g)}
+.price small{font-family:'Jost',sans-serif;font-size:.65rem;color:var(--tl);font-weight:300}
+.bo{background:var(--g);color:#fff;border:none;padding:7px 14px;border-radius:30px;font-family:'Jost',sans-serif;font-size:.75rem;font-weight:500;cursor:pointer;transition:.2s;text-decoration:none;display:inline-block}
+.bo:hover{background:#40916c;transform:scale(1.04)}
+.hide{display:none!important}
+
+/* WHY */
+.why{background:var(--g);color:#f5f0e8}
+.why h2,.why .tag{color:#f5f0e8}
+.why .tag{background:rgba(116,198,157,.15);color:var(--gl)}
+.why .sub{color:rgba(245,240,232,.7)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;max-width:1000px;margin:36px auto 0}
+.wc{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:24px 20px;transition:.3s}
+.wc:hover{background:rgba(255,255,255,.12);transform:translateY(-3px)}
+.wc i{font-size:1.8rem;display:block;margin-bottom:10px}
+.wc h4{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:6px;color:#f5f0e8}
+.wc p{font-size:.8rem;color:rgba(245,240,232,.65);line-height:1.5;font-weight:300}
+
+/* TESTI */
+.testi{background:var(--c)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;max-width:1000px;margin:36px auto 0}
+.tc{background:#fff;border-radius:14px;padding:24px;border-left:3px solid var(--gl)}
+.tc p{font-style:italic;font-size:.88rem;line-height:1.6;color:var(--t);margin-bottom:14px}
+.ta{display:flex;align-items:center;gap:10px}
+.tav{width:36px;height:36px;background:var(--gp);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.tn{font-weight:600;font-size:.82rem}
+.tl{font-size:.7rem;color:var(--tl)}
+.st{color:#b5924c;font-size:.72rem}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,#40916c,var(--g));text-align:center;padding:70px 20px}
+.cta h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,5vw,3rem);color:#f5f0e8;margin-bottom:14px}
+.cta p{color:rgba(245,240,232,.8);margin-bottom:32px;font-weight:300}
+.bwa{background:#25D366;color:#fff;padding:15px 34px;border-radius:50px;font-weight:600;font-size:.95rem;display:inline-flex;align-items:center;gap:8px;transition:.3s;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.bwa:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.3)}
+
+/* FOOTER */
+footer{background:#1a2e20;color:rgba(245,240,232,.55);text-align:center;padding:28px 20px;font-size:.78rem;font-weight:300}
+footer strong{color:var(--gl)}
+
+/* VIDEOS */
+.videos{background:#fff}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;max-width:1000px;margin:36px auto 0}
+.vcard{border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.08);background:var(--c);transition:.3s}
+.vcard:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.12)}
+.vwrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden}
+.vwrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
+.vempty{background:linear-gradient(135deg,var(--gp),#fff);display:flex;align-items:center;justify-content:center}
+.vcoming{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;color:var(--tl)}
+.vcoming span{font-size:2.5rem;display:block;margin-bottom:8px}
+.vcoming p{font-size:.85rem;line-height:1.5}
+.vcoming small{font-size:.72rem;opacity:.7}
+.vcaption{padding:14px 16px}
+.vtag{display:inline-block;background:var(--gp);color:var(--g);padding:3px 10px;border-radius:12px;font-size:.68rem;font-weight:600;margin-bottom:6px}
+.vcaption p{font-size:.83rem;color:var(--tl);font-weight:300}
+.vplaceholder{opacity:.7}
+
+/* KITS */
+.kits{background:var(--c)}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;max-width:1000px;margin:36px auto 0}
+.kc{border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.08);transition:.3s;background:#fff}
+.kc:hover{transform:translateY(-5px);box-shadow:0 12px 36px rgba(0,0,0,.15)}
+.khead{padding:24px 20px;color:#fff;text-align:center}
+.kicon{font-size:2.5rem;display:block;margin-bottom:10px}
+.khead h3{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:6px}
+.khead p{font-size:.78rem;opacity:.85;font-weight:300}
+.kbody{padding:20px}
+.kprods{margin-bottom:16px;border-bottom:1px solid rgba(45,106,79,.1);padding-bottom:16px}
+.kprod{font-size:.82rem;padding:5px 0;color:var(--t)}
+.kbenef{margin-bottom:16px}
+.kb{font-size:.78rem;color:var(--tl);padding:3px 0;font-weight:300}
+.kfoot{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.ktotal{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--g);line-height:1}
+.ktotal small{font-family:'Jost',sans-serif;font-size:.65rem;color:var(--tl);font-weight:300;display:inline}
+.ktotal span{display:block;font-family:'Jost',sans-serif;font-size:.65rem;color:var(--tl);font-weight:300}
+
+/* FLOATING WA */
+.fwa{position:fixed;bottom:24px;right:24px;width:54px;height:54px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 4px 20px rgba(37,211,102,.4);z-index:99;transition:.3s;animation:wp 2.5s ease-in-out infinite}
+.fwa:hover{transform:scale(1.1)}
+@keyframes wp{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.4)}50%{box-shadow:0 4px 32px rgba(37,211,102,.7)}}
+
+@media(max-width:500px){
+.stat{border-right:none;border-bottom:1px solid rgba(45,106,79,.1);padding:16px 20px}
+.stat:last-child{border:none}
+}
+</style>
+</head>
+<body>
+
+<a href="https://wa.me/22666551035?text=Bonjour%2C%20je%20veux%20commander%20!" class="fwa" target="_blank">💬</a>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">🇧🇫 Ouagadougou · Burkina Faso</div>
+  <h1>Santé &<br><em>Bien-être</em></h1>
+  <p>Produits Forever Living 100% naturels à base d'Aloe Vera<br>Livrés chez vous à Ouagadougou en 24h</p>
+  <div class="hero-btns">
+    <a href="#produits" class="btn-g">🌿 Voir les produits</a>
+    <a href="#kits" class="btn-g" style="background:rgba(116,198,157,.2);color:var(--gl)">🏥 Kits de traitement</a>
+    <a href="https://wa.me/22666551035?text=Bonjour%2C%20je%20veux%20commander%20!" class="btn-o" target="_blank">Commander sur WhatsApp</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><b>150+</b><span>Produits</span></div>
+  <div class="stat"><b>100%</b><span>Naturel</span></div>
+  <div class="stat"><b>24h</b><span>Livraison Ouaga</span></div>
+  <div class="stat"><b>60+</b><span>Ans d'expertise</span></div>
+</div>
+
+<!-- VIDEOS -->
+<section class="videos" id="videos">
+  <div style="max-width:1000px;margin:0 auto">
+    <span class="tag">Vidéos</span>
+    <h2>Découvrez nos produits<br><em style="font-style:italic">en action</em></h2>
+    <p class="sub">Regardez nos témoignages et démonstrations pour mieux comprendre les bienfaits de nos produits.</p>
+    <div class="vgrid">
+      <div class="vcard">
+        <div class="vwrap">
+          <iframe src="https://www.youtube.com/embed/4xiXN7_Kjh4" title="Présentation Forever Living" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="vcaption">
+          <span class="vtag">🎥 Présentation</span>
+          <p>Découvrez nos produits Forever Living</p>
+        </div>
+      </div>
+      <div class="vcard">
+        <div class="vwrap">
+          <iframe src="https://www.youtube.com/embed/IVSzUcZSA1o" title="Vidéo Forever Living 2" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="vcaption">
+          <span class="vtag">👥 Témoignage</span>
+          <p>Résultats de nos clients satisfaits</p>
+        </div>
+      </div>
+      <div class="vcard vplaceholder">
+        <div class="vwrap vempty">
+          <div class="vcoming">
+            <span>🎬</span>
+            <p>Démonstration kit<br><small>Bientôt disponible</small></p>
+          </div>
+        </div>
+        <div class="vcaption">
+          <span class="vtag">💊 Kit</span>
+          <p>Comment utiliser nos kits de traitement</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="cats">
+  <div style="max-width:1000px;margin:0 auto">
+    <span class="tag">Nos gammes</span>
+    <h2>Tout ce dont vous<br>avez besoin</h2>
+    <p class="sub">Des solutions naturelles pour chaque besoin, pour toute la famille.</p>
+    <div class="cat-grid">
+      <div class="cat" onclick="filter('buvable')"><span class="cat-n">5 produits</span><i>🥤</i><h3>Boissons Aloe Vera</h3><p>Digestion, immunité et énergie naturelle.</p></div>
+      <div class="cat" onclick="filter('minceur')"><span class="cat-n">5 produits</span><i>⚡</i><h3>Packs Minceur</h3><p>Detox et minceur pour retrouver votre silhouette.</p></div>
+      <div class="cat" onclick="filter('peau')"><span class="cat-n">6 produits</span><i>✨</i><h3>Soins de la Peau</h3><p>Hydratation, anti-âge et éclat naturel.</p></div>
+      <div class="cat" onclick="filter('nutrition')"><span class="cat-n">6 produits</span><i>💊</i><h3>Nutrition</h3><p>Vitamines et compléments pour votre vitalité.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="produits">
+  <div style="max-width:1000px;margin:0 auto">
+    <span class="tag">Catalogue</span>
+    <h2>Nos produits phares</h2>
+    <div class="filters">
+      <button class="f on" onclick="filter('all',this)">Tous</button>
+      <button class="f" onclick="filter('buvable',this)">Boissons</button>
+      <button class="f" onclick="filter('minceur',this)">Minceur</button>
+      <button class="f" onclick="filter('peau',this)">Peau</button>
+      <button class="f" onclick="filter('nutrition',this)">Nutrition</button>
+    </div>
+    <div class="pgrid" id="grid">
+
+      <div class="pc" data-c="buvable"><div class="pimg">🌱</div><div class="pbody"><span class="pcat">Boisson Aloe Vera</span><div class="pname">Pulpe d'Aloès</div><div class="pdesc">Améliore la digestion, renforce l'immunité et booste l'énergie. Le produit phare !</div><div class="pfoot"><div class="price">22 000 <small>FCFA</small></div><a href="https://wa.me/22666551035?text=Je%20veux%20commander%20la%20Pulpe%20d%27Alo%C3%A8s%20!" class="bo" target="_blank">Commander</a></div></div></div>
+
+      <div class="pc" data-c="buvable"><div class="pimg">🍒</div><div class="pbody"><span class="pcat">Boisson Aloe Vera</span><div class="pname">Aloe Berry Nectar</div><div class="pdesc">Enrichi aux baies de cranberry. Idéal pour le système urinaire et la vitalité féminine.</div><div class="pfoot"><div class="price">22 000 <small>FCFA</small></div><a href="https://wa.me/22666551035?text=Je%20veux%20commander%20Aloe%20Berry%20Nectar%20!" class="bo" target="_blank">Commander</a></div></div></div>
+
+      <div class="pc" data-c="buvable"><div class="pimg">💧</div><div class="pbody"><span class="pcat">Boisson Aloe Vera</span><div class="pname">Cœur d'Aloès</div><div class="pdesc">Le plus pur des gels, sans pulpe. Goût doux, parfait pour débuter avec l'Aloe Vera.</div><div class="pfoot"><div class="price">22 000 <small>FCFA</small></div><a href="https://wa.me/22666551035?text=Je%20veux%20commander%20C%C5%93ur%20d%27Alo%C3%A8s%20!" class="bo" target="_blank">Commander</a></div></div></div>
+
+      <div class="pc" data-c="buvable"><div class="pimg">🦴</div><div class="pbody"><span class="pcat">Boisson Aloe Vera</span><div class="pname">Forever Freedom</div><div class="pdesc">Formule articulations avec glucosamine et chondroïtine. Mobilité et confort au quotidien.</div><div class="pfoot"><div class="price">32 000 <small>FCFA</small></div><a href="https://wa.me/22666551035?text=Je%20veux%20commander%20Forever%20Freedom%20!" class="bo" target="_blank">Commander</a></div></div></div>
+
+      <div class="pc" data-c="buvable"><div class="pimg">🍵</div><div class="pbody"><span class="pcat">Boisson Aloe Vera</span><div class="pname">Infusion Fleur d'Aloès</div><div class="pdesc">Tisane relaxante à base de fleurs d'Aloe Vera. Calme, digestion et bien-être.</div><div class="pfoot"><div class="price">15 500 <small>FCFA</small></div><a href="https://wa.me/22666551035?text=Je%20veux%20commander%20Infusion%20Fleur%20d%27Alo%C3%A8s%20!" class="bo" target="_blank">Commander</a></div></div></div>
+
+      <div class="pc" data-c="minceur"><div class="pimg">🔥</div><div class="pbody"><span class="pcat">Pack Minceur</span><div class="pname">Clean 9</div><div class="pdesc">Programme detox complet sur 9 jours. Résultats visibles : perte de poids et énergie.</div><div class="pfoot"><div class="price">104 500 <small>FCFA</small></div><a href="https://wa.me/22666551035?text=Je%20veux%20commander%20le%20Clean%209%20!" class="bo" target="_blank">Commander</a></div></div></div>
+
+      <div class="pc" data-c="minceur"><div class="pimg">⚡</div><div class="pbody"><span class="pcat">Gestion de Poids</span><div class="pname">Forever Therm</div><div class="pdesc">Brûleur de graisses naturel. Accélère le métabolisme et booste l'énergie.</div><div class="pfoot"><div class="price">25 000 <small>FCFA</small></div><a href="https://wa.me/22666551035?text=Je%20veux%20commander%20Forever%20Therm%20!" class="bo" target="_blank">Commander</a></div></div></div>
+
+      <div class="pc" data-c="minceur"><div class="pimg">🌿</div><div class="pbody"><span class="pcat">Gestion de Poids</span><div class="pname">Garcinia Plus</div><div class="pdesc">Coupe-faim naturel à base de Garcinia Cambogia. Contrôle l'appétit efficacement.</div><div class="pfoot"><div class="price">26 000 <small>FCFA</small></div><a href="https://wa.me/22666551035?text=Je%20veux%20commander%20Garcinia%20Plus%20!" class="bo" target="_blank">Commander</a></div></div></div>
+
+      <div class="pc" data-c="minceur"><div class="pimg">🥤</div><div class="pbody"><span class="pcat">Gestion de Poids</span><div class="pname">Lite Ultra Vanille</div><div class="pdesc">Repas minceur en shake protéiné. Remplace un repas et aide à la perte de poids.</div><div class="pfoot"><div class="price">26 500 <small>FCFA</small></div><a href="https://wa.me/22666551035?text=Je%20veux%20commander%20Lite%20Ultra%20Vanille%20!" class="bo" target="_blank">Commander</a></div></div></div>
+
+      <div class="pc" data-c="minceur"><div class="pimg">🏋️</div><div class="pbody"><span class="pcat">Gestion de Poids</span><div class="pname">Forever Lean</div><div class="pdesc">Bloque l'absorption des graisses et des sucres. Idéal en complément du régime.</div><div class="pfoot"><div class="price">36 500 <small>FCFA</small></div><a href="https://wa.me/22666551035?text=Je%20veux%20commander%20Forever%20Lean%20!" class="bo" target="_blank">Commander</a></div></div></div>
+
+      <div class="pc" data-c="peau"><div class="pimg">🧴</div><div class="pbody"><span class="pcat">Soins de la Peau</span><div class="pname">Aloe Propolis Crème</div><div class="pdesc">Crème hydratante intensive à l'Aloe Vera et propolis. Apaise, répare et protège.</div><div class="pfoot"><div class="price">16 000 <small>FCFA</small></div><a href="https://wa.me/22666551035?text=Je%20veux%20commander%20Aloe%20Propolis%20Cr%C3%A8me%20!" class="bo" target="_blank">Commander</a></div></div></div>
+
+      <div class="pc" data-c="peau"><div class="pimg">💆</div><div class="pbody"><span class="pcat">Soins de la Peau</span><div class="pname">Aloe MSM Gel</div><div class="pdesc">Gel multi-usage anti-douleur et soin de peau. Soulage muscles et articulations.</div><div class="pfoot"><div class="price">20 500 <small>FCFA</small></div><a href="https://wa.me/22666551035?text=Je%20veux%20commander%20Aloe%20MSM%20Gel%20!" class="bo" target="_blank">Commander</a></div></div></div>
+
+      <div class="pc" data-c="peau"><div class="pimg">🌸</div><div class="pbody"><span class="pcat">Soins de la Peau</span><div class="pname">Emulsion Visage Aloès</div><div class="pdesc">Hydratant quotidien léger pour le visage. Texture légère, absorption rapide.</div><div class="pfoot"><div class="price">13 000 <small>FCFA</small></div><a href="https://wa.me/22666551035?text=Je%20veux%20commander%20Emulsion%20Visage%20!" class="bo" target="_blank">Commander</a></div></div></div>
+
+      <div class="pc" data-c="peau"><div class="pimg">⭐</div><div class="pbody"><span class="pcat">Soins de la Peau</span><div class="pname">Alpha-E Factor</div><div class="pdesc">Soin anti-âge premium aux vitamines A et E. Réduit les rides et raffermit.</div><div class="pfoot"><div class="price">30 000 <small>FCFA</small></div><a href="https://wa.me/22666551035?text=Je%20veux%20commander%20Alpha-E%20Factor%20!" class="bo" target="_blank">Commander</a></div></div></div>
+
+      <div class="pc" data-c="peau"><div class="pimg">👑</div><div class="pbody"><span class="pcat">Soins de la Peau</span><div class="pname">Infinite Restoring Cream</div><div class="pdesc">Crème de nuit luxe. Restaure, lisse et régénère la peau en profondeur.</div><div class="pfoot"><div class="price">43 000 <small>FCFA</small></div><a href="https://wa.me/22666551035?text=Je%20veux%20commander%20Infinite%20Restoring%20Cream%20!" class="bo" target="_blank">Commander</a></div></div></div>
+
+      <div class="pc" data-c="peau"><div class="pimg">💧</div><div class="pbody"><span class="pcat">Soins de la Peau</span><div class="pname">Aloe Body Lotion</div><div class="pdesc">Lotion corps légère et hydratante. Peau douce et satinée toute la journée.</div><div class="pfoot"><div class="price">20 000 <small>FCFA</small></div><a href="https://wa.me/22666551035?text=Je%20veux%20commander%20Aloe%20Body%20Lotion%20!" class="bo" target="_blank">Commander</a></div></div></div>
+
+      <div class="pc" data-c="nutrition"><div class="pimg">🐟</div><div class="pbody"><span class="pcat">Nutrition</span><div class="pname">Forever Arctic Sea</div><div class="pdesc">Oméga-3 premium. Protège le cœur, nourrit le cerveau et réduit l'inflammation.</div><div class="pfoot"><div class="price">26 000 <small>FCFA</small></div><a href="https://wa.me/22666551035?text=Je%20veux%20commander%20Forever%20Arctic%20Sea%20!" class="bo" target="_blank">Commander</a></div></div></div>
+
+      <div class="pc" data-c="nutrition"><div class="pimg">🌿</div><div class="pbody"><span class="pcat">Nutrition</span><div class="pname">Forever Daily</div><div class="pdesc">Complexe de 55 vitamines et minéraux essentiels. Votre multivitamines quotidien.</div><div class="pfoot"><div class="price">17 500 <small>FCFA</small></div><a href="https://wa.me/22666551035?text=Je%20veux%20commander%20Forever%20Daily%20!" class="bo" target="_blank">Commander</a></div></div></div>
+
+      <div class="pc" data-c="nutrition"><div class="pimg">⚡</div><div class="pbody"><span class="pcat">Nutrition</span><div class="pname">Forever Argi+</div><div class="pdesc">L-Arginine pour la circulation sanguine, l'énergie et les performances sportives.</div><div class="pfoot"><div class="price">65 500 <small>FCFA</small></div><a href="https://wa.me/22666551035?text=Je%20veux%20commander%20Forever%20Argi%2B%20!" class="bo" target="_blank">Commander</a></div></div></div>
+
+      <div class="pc" data-c="nutrition"><div class="pimg">🧠</div><div class="pbody"><span class="pcat">Nutrition</span><div class="pname">Forever Focus</div><div class="pdesc">Améliore la concentration et la mémoire. Idéal pour les étudiants et professionnels.</div><div class="pfoot"><div class="price">72 500 <small>FCFA</small></div><a href="https://wa.me/22666551035?text=Je%20veux%20commander%20Forever%20Focus%20!" class="bo" target="_blank">Commander</a></div></div></div>
+
+      <div class="pc" data-c="nutrition"><div class="pimg">👨</div><div class="pbody"><span class="pcat">Nutrition</span><div class="pname">Vitolize Men</div><div class="pdesc">Complexe de vitalité masculine. Prostate, énergie et équilibre hormonal naturel.</div><div class="pfoot"><div class="price">26 000 <small>FCFA</small></div><a href="https://wa.me/22666551035?text=Je%20veux%20commander%20Vitolize%20Men%20!" class="bo" target="_blank">Commander</a></div></div></div>
+
+      <div class="pc" data-c="nutrition"><div class="pimg">👩</div><div class="pbody"><span class="pcat">Nutrition</span><div class="pname">Vitolize Women</div><div class="pdesc">Formule féminine complète. Équilibre hormonal, confort menstruel et vitalité.</div><div class="pfoot"><div class="price">27 500 <small>FCFA</small></div><a href="https://wa.me/22666551035?text=Je%20veux%20commander%20Vitolize%20Women%20!" class="bo" target="_blank">Commander</a></div></div></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why">
+  <div style="max-width:1000px;margin:0 auto">
+    <span class="tag">Pourquoi nous</span>
+    <h2>La différence<br><em style="font-style:italic">Santé & Bien-être</em></h2>
+    <p class="sub">Votre santé mérite le meilleur.</p>
+    <div class="wgrid">
+      <div class="wc"><i>🌿</i><h4>100% Naturel</h4><p>Produits à base d'Aloe Vera certifié, sans additifs nocifs.</p></div>
+      <div class="wc"><i>📦</i><h4>Livraison 24h</h4><p>Livraison rapide partout à Ouagadougou après confirmation.</p></div>
+      <div class="wc"><i>💬</i><h4>Suivi WhatsApp</h4><p>Notre équipe vous accompagne avant et après commande.</p></div>
+      <div class="wc"><i>✅</i><h4>Produits certifiés</h4><p>Forever Living certifié par les grandes autorités mondiales de santé.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTI -->
+<section class="testi">
+  <div style="max-width:1000px;margin:0 auto">
+    <span class="tag">Témoignages</span>
+    <h2>Ce que disent nos clients</h2>
+    <div class="tgrid">
+      <div class="tc"><p>"Après 3 semaines avec la Pulpe d'Aloès, ma digestion s'est nettement améliorée. Je me sens plus légère et pleine d'énergie !"</p><div class="ta"><div class="tav">👩</div><div><div class="tn">Aminata S.</div><div class="tl">Ouagadougou, Secteur 15</div><div class="st">★★★★★</div></div></div></div>
+      <div class="tc"><p>"Le Clean 9 m'a permis de perdre 4 kilos en 9 jours ! Livraison rapide, service impeccable. Je recommande vraiment !"</p><div class="ta"><div class="tav">👨</div><div><div class="tn">Dramane K.</div><div class="tl">Ouagadougou, Pissy</div><div class="st">★★★★★</div></div></div></div>
+      <div class="tc"><p>"La crème Aloe Propolis a transformé ma peau en 2 semaines. Merci à toute l'équipe pour le suivi personnalisé !"</p><div class="ta"><div class="tav">👩</div><div><div class="tn">Fatoumata B.</div><div class="tl">Ouagadougou, Gounghin</div><div class="st">★★★★★</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- KITS -->
+<section class="kits" id="kits">
+  <div style="max-width:1000px;margin:0 auto">
+    <span class="tag">Solutions complètes</span>
+    <h2>Kits de traitement<br><em style="font-style:italic">par pathologie</em></h2>
+    <p class="sub">Des protocoles naturels complets pour traiter les problèmes de santé les plus courants. Chaque kit combine les produits les plus efficaces.</p>
+    <div class="kgrid" id="kgrid">
+
+      <div class="kc">
+        <div class="khead" style="background:linear-gradient(135deg,#b5394a,#8b1a2a)">
+          <span class="kicon">🩺</span>
+          <h3>Kit Diabète</h3>
+          <p>Régulation naturelle du sucre sanguin</p>
+        </div>
+        <div class="kbody">
+          <div class="kprods">
+            <div class="kprod">🌱 Pulpe d'Aloès</div>
+            <div class="kprod">🐟 Forever Arctic Sea</div>
+            <div class="kprod">🌿 Garcinia Plus</div>
+            <div class="kprod">💊 Forever Daily</div>
+          </div>
+          <div class="kbenef">
+            <div class="kb">✅ Régule la glycémie naturellement</div>
+            <div class="kb">✅ Réduit l'inflammation</div>
+            <div class="kb">✅ Protège le cœur et les reins</div>
+            <div class="kb">✅ Apporte les nutriments essentiels</div>
+          </div>
+          <div class="kfoot">
+            <div class="ktotal">91 500 <small>FCFA</small><span>les 4 produits</span></div>
+            <a href="https://wa.me/22666551035?text=Je%20veux%20commander%20le%20Kit%20Diab%C3%A8te%20!" class="bo" target="_blank">Commander</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="kc">
+        <div class="khead" style="background:linear-gradient(135deg,#c0392b,#922b21)">
+          <span class="kicon">❤️</span>
+          <h3>Kit Tension / Cœur</h3>
+          <p>Régulation de la tension artérielle</p>
+        </div>
+        <div class="kbody">
+          <div class="kprods">
+            <div class="kprod">⚡ Forever Argi+</div>
+            <div class="kprod">🐟 Forever Arctic Sea</div>
+            <div class="kprod">🌱 Pulpe d'Aloès</div>
+            <div class="kprod">💊 Forever Daily</div>
+          </div>
+          <div class="kbenef">
+            <div class="kb">✅ Réduit la tension artérielle</div>
+            <div class="kb">✅ Améliore la circulation sanguine</div>
+            <div class="kb">✅ Protège le muscle cardiaque</div>
+            <div class="kb">✅ Réduit le mauvais cholestérol</div>
+          </div>
+          <div class="kfoot">
+            <div class="ktotal">131 000 <small>FCFA</small><span>les 4 produits</span></div>
+            <a href="https://wa.me/22666551035?text=Je%20veux%20commander%20le%20Kit%20Tension%20C%C5%93ur%20!" class="bo" target="_blank">Commander</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="kc">
+        <div class="khead" style="background:linear-gradient(135deg,#8e44ad,#6c3483)">
+          <span class="kicon">💆</span>
+          <h3>Kit Stress / Fatigue</h3>
+          <p>Retrouvez énergie et sérénité</p>
+        </div>
+        <div class="kbody">
+          <div class="kprods">
+            <div class="kprod">🌱 Pulpe d'Aloès</div>
+            <div class="kprod">👑 Gelée Royale</div>
+            <div class="kprod">⚡ Forever Argi+</div>
+            <div class="kprod">🌼 Pollen Forever</div>
+          </div>
+          <div class="kbenef">
+            <div class="kb">✅ Combat la fatigue chronique</div>
+            <div class="kb">✅ Réduit le stress et l'anxiété</div>
+            <div class="kb">✅ Améliore la qualité du sommeil</div>
+            <div class="kb">✅ Booste l'énergie naturellement</div>
+          </div>
+          <div class="kfoot">
+            <div class="ktotal">129 000 <small>FCFA</small><span>les 4 produits</span></div>
+            <a href="https://wa.me/22666551035?text=Je%20veux%20commander%20le%20Kit%20Stress%20Fatigue%20!" class="bo" target="_blank">Commander</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="kc">
+        <div class="khead" style="background:linear-gradient(135deg,#27ae60,#1e8449)">
+          <span class="kicon">⚖️</span>
+          <h3>Kit Minceur Complet</h3>
+          <p>Perdre du poids sainement et durablement</p>
+        </div>
+        <div class="kbody">
+          <div class="kprods">
+            <div class="kprod">🔥 Clean 9</div>
+            <div class="kprod">⚡ Forever Therm</div>
+            <div class="kprod">🌿 Garcinia Plus</div>
+            <div class="kprod">🥤 Lite Ultra Vanille</div>
+          </div>
+          <div class="kbenef">
+            <div class="kb">✅ Detox complet en 9 jours</div>
+            <div class="kb">✅ Brûle les graisses rapidement</div>
+            <div class="kb">✅ Coupe l'appétit naturellement</div>
+            <div class="kb">✅ Résultats visibles dès 2 semaines</div>
+          </div>
+          <div class="kfoot">
+            <div class="ktotal">182 000 <small>FCFA</small><span>les 4 produits</span></div>
+            <a href="https://wa.me/22666551035?text=Je%20veux%20commander%20le%20Kit%20Minceur%20Complet%20!" class="bo" target="_blank">Commander</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="kc">
+        <div class="khead" style="background:linear-gradient(135deg,#2980b9,#1a5276)">
+          <span class="kicon">🦴</span>
+          <h3>Kit Articulations</h3>
+          <p>Soulager douleurs et retrouver la mobilité</p>
+        </div>
+        <div class="kbody">
+          <div class="kprods">
+            <div class="kprod">🦴 Forever Freedom</div>
+            <div class="kprod">💆 Aloe MSM Gel</div>
+            <div class="kprod">🐟 Forever Arctic Sea</div>
+            <div class="kprod">🌱 Pulpe d'Aloès</div>
+          </div>
+          <div class="kbenef">
+            <div class="kb">✅ Réduit les douleurs articulaires</div>
+            <div class="kb">✅ Améliore la mobilité</div>
+            <div class="kb">✅ Anti-inflammatoire naturel</div>
+            <div class="kb">✅ Renforce les cartilages</div>
+          </div>
+          <div class="kfoot">
+            <div class="ktotal">100 500 <small>FCFA</small><span>les 4 produits</span></div>
+            <a href="https://wa.me/22666551035?text=Je%20veux%20commander%20le%20Kit%20Articulations%20!" class="bo" target="_blank">Commander</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="kc">
+        <div class="khead" style="background:linear-gradient(135deg,#e91e8c,#b5166e)">
+          <span class="kicon">👩</span>
+          <h3>Kit Beauté Femme</h3>
+          <p>Rayonnez de l'intérieur comme de l'extérieur</p>
+        </div>
+        <div class="kbody">
+          <div class="kprods">
+            <div class="kprod">🍒 Aloe Berry Nectar</div>
+            <div class="kprod">🧴 Aloe Propolis Crème</div>
+            <div class="kprod">👩 Vitolize Women</div>
+            <div class="kprod">👑 Gelée Royale</div>
+          </div>
+          <div class="kbenef">
+            <div class="kb">✅ Peau lumineuse et hydratée</div>
+            <div class="kb">✅ Équilibre hormonal féminin</div>
+            <div class="kb">✅ Énergie et vitalité au féminin</div>
+            <div class="kb">✅ Anti-âge naturel de l'intérieur</div>
+          </div>
+          <div class="kfoot">
+            <div class="ktotal">94 000 <small>FCFA</small><span>les 4 produits</span></div>
+            <a href="https://wa.me/22666551035?text=Je%20veux%20commander%20le%20Kit%20Beaut%C3%A9%20Femme%20!" class="bo" target="_blank">Commander</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="kc">
+        <div class="khead" style="background:linear-gradient(135deg,#d35400,#a04000)">
+          <span class="kicon">💪</span>
+          <h3>Kit Faiblesse Sexuelle</h3>
+          <p>Retrouvez vitalité et performance naturellement</p>
+        </div>
+        <div class="kbody">
+          <div class="kprods">
+            <div class="kprod">👨 Vitolize Men</div>
+            <div class="kprod">💊 Forever Multi-Maca</div>
+            <div class="kprod">🌱 Pulpe d'Aloès</div>
+            <div class="kprod">🌼 Pollen Forever</div>
+          </div>
+          <div class="kbenef">
+            <div class="kb">✅ Améliore la libido naturellement</div>
+            <div class="kb">✅ Renforce la vitalité masculine</div>
+            <div class="kb">✅ Stimule la production hormonale</div>
+            <div class="kb">✅ Booste l'énergie et l'endurance</div>
+          </div>
+          <div class="kfoot">
+            <div class="ktotal">84 500 <small>FCFA</small><span>les 4 produits</span></div>
+            <a href="https://wa.me/22666551035?text=Je%20veux%20commander%20le%20Kit%20Vitalit%C3%A9%20Masculine%20!" class="bo" target="_blank">Commander</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <h2>Prêt à prendre soin de vous ?</h2>
+  <p>Commandez maintenant, livraison en 24h à Ouagadougou 🇧🇫</p>
+  <a href="https://wa.me/22666551035?text=Bonjour%2C%20je%20veux%20passer%20une%20commande%20Forever%20Living%20!" class="bwa" target="_blank">💬 Commander sur WhatsApp</a>
+</section>
+
+<footer>
+  <p>© 2025 <strong>Santé & Bien-être</strong> · Forever Living Burkina Faso · Ouagadougou 🇧🇫</p>
+</footer>
+
+<script>
+function filter(cat, btn) {
+  document.querySelectorAll('.pc').forEach(c => {
+    c.classList.toggle('hide', cat !== 'all' && c.dataset.c !== cat);
+  });
+  if (btn) {
+    document.querySelectorAll('.f').forEach(f => f.classList.remove('on'));
+    btn.classList.add('on');
+  }
+  document.getElementById('produits').scrollIntoView({behavior:'smooth'});
+}
+document.querySelectorAll('.pc,.cat,.wc,.tc,.kc').forEach(el => {
+  el.style.cssText += 'opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s';
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { el.style.opacity='1'; el.style.transform='translateY(0)'; }
+  }, {threshold:.1}).observe(el);
+});
+</script>
+</body>
+</html>
